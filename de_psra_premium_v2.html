@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DE' PSRA — KuEasy & Nota</title>
+<style>
+:root{
+ --bg:#f7f7fc;--ink:#202235;--muted:#777b91;--glass:rgba(255,255,255,.66);
+ --stroke:rgba(255,255,255,.92);--pink:#ff76ad;--violet:#8a7dff;--blue:#67c9ff;
+ --mint:#6ed9ae;--yellow:#ffd36f;--shadow:0 24px 70px rgba(47,44,88,.12);
+ --shadow2:0 8px 25px rgba(48,43,82,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Display",
+ "Avenir Next",ui-rounded,system-ui,sans-serif;
+ background:
+ radial-gradient(circle at 0% 0%,#ffd9e9 0,transparent 29%),
+ radial-gradient(circle at 100% 4%,#dbe3ff 0,transparent 31%),
+ radial-gradient(circle at 50% 100%,#d9f7ee 0,transparent 34%),#f7f7fc;
+}
+body:after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(125deg,rgba(255,255,255,.55),transparent 35%,rgba(255,255,255,.2));
+}
+.app{max-width:980px;margin:auto;padding:18px 15px 80px}
+.glass{
+ background:var(--glass);border:1px solid var(--stroke);
+ backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);
+ box-shadow:var(--shadow);
+}
+header{
+ position:sticky;top:12px;z-index:30;border-radius:27px;padding:10px 12px;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ box-shadow:0 12px 38px rgba(57,51,93,.1);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:47px;height:47px;border-radius:16px;display:grid;place-items:center;color:#fff;
+ font-size:17px;font-weight:950;letter-spacing:-1px;
+ background:linear-gradient(145deg,#ff91bd 5%,#aa88ff 60%,#66c9ff);
+ box-shadow:inset 0 1px 2px #ffffffcc,0 9px 22px #9a83d934;
+}
+.brand h1{font-size:17px;letter-spacing:-.4px;margin:0}.brand small{font-size:11px;color:var(--muted)}
+.streak{
+ display:flex;align-items:center;gap:7px;padding:7px 10px 7px 8px;border-radius:18px;
+ background:#ffffff91;border:1px solid #fff;font-weight:900;box-shadow:var(--shadow2)
+}
+.fire{font-size:24px;line-height:1;filter:drop-shadow(0 5px 8px #ff83a255)}
+.streak.hot{background:linear-gradient(135deg,#fff4bfcc,#ffd3e5bb)}
+.streak.hot .fire{animation:firePulse 1.1s ease-in-out infinite}
+@keyframes firePulse{50%{transform:translateY(-2px) scale(1.18) rotate(-4deg);filter:drop-shadow(0 7px 12px #ff719b88)}}
+main{animation:pageIn .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:52px 10px 28px}
+.eyebrow{
+ display:inline-flex;padding:7px 11px;border-radius:99px;background:#ffffff88;border:1px solid #fff;
+ color:#77728f;font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase
+}
+.hero h2{
+ font-size:clamp(45px,10vw,82px);line-height:.9;margin:14px 0 12px;letter-spacing:-5px;
+ background:linear-gradient(100deg,#ff609f,#9279ff 52%,#49bfff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{max-width:560px;margin:auto;color:var(--muted);font-size:14px;line-height:1.55}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 24px}
+.mode button{
+ position:relative;overflow:hidden;border:0;cursor:pointer;color:var(--ink);font:inherit;
+ min-height:156px;padding:23px;border-radius:29px;text-align:left;font-size:21px;font-weight:950;
+ transition:.25s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow)
+}
+.mode button:before{
+ content:"";position:absolute;width:130px;height:130px;border-radius:50%;right:-35px;bottom:-48px;
+ background:#fff8;filter:blur(3px)
+}
+.mode button:hover{transform:translateY(-4px) scale(1.008);box-shadow:0 28px 60px rgba(65,57,112,.16)}
+.mode button:active{transform:scale(.98)}
+.mode .quiz{background:linear-gradient(135deg,#ffd2e6cc,#d7ceffb8)}
+.mode .notes{background:linear-gradient(135deg,#d5f1ffc7,#dbd7ffb8)}
+.mode small{display:block;margin-top:10px;font-size:12px;font-weight:650;color:#686d82}
+.panel{
+ padding:23px;border-radius:29px;margin-top:14px;box-shadow:var(--shadow);
+ animation:cardIn .38s cubic-bezier(.2,.8,.2,1)
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h3{margin:0 0 5px;font-size:22px;letter-spacing:-.5px}.hint{color:var(--muted);margin:0 0 17px;font-size:13px;line-height:1.5}
+.back{
+ border:1px solid #fff;background:#ffffff82;color:#656b80;padding:9px 12px;border-radius:14px;
+ margin-bottom:14px;font:inherit;font-size:12px;font-weight:850;cursor:pointer;transition:.2s
+}.back:hover{transform:translateX(-2px)}
+.subjectGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+.subject{
+ min-height:106px;border:1px solid #ffffffc9;padding:15px 10px;border-radius:23px;background:#ffffff75;
+ color:var(--ink);font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:.23s;
+ box-shadow:0 8px 22px rgba(50,47,86,.055)
+}
+.subject:hover{transform:translateY(-4px);box-shadow:0 17px 32px rgba(50,47,86,.11)}
+.subject:nth-child(1){background:linear-gradient(145deg,#ffd9e9dd,#fff5f9aa)}
+.subject:nth-child(2){background:linear-gradient(145deg,#dcdcffdd,#f5f4ffaa)}
+.subject:nth-child(3){background:linear-gradient(145deg,#d9f3ffdd,#f5fbffaa)}
+.subject:nth-child(4){background:linear-gradient(145deg,#fff0cddd,#fffaf0aa)}
+.subject:nth-child(5){background:linear-gradient(145deg,#d9f5e8dd,#f5fffaad)}
+.year{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.year button{
+ border:1px solid #fff;background:#ffffff91;min-height:94px;border-radius:23px;
+ color:var(--ink);font:inherit;font-size:16px;font-weight:950;cursor:pointer;transition:.23s;
+ box-shadow:var(--shadow2)
+}.year button:hover{transform:translateY(-3px)}
+.noteList{display:grid;gap:12px}
+.note{
+ position:relative;padding:19px 20px;border-radius:23px;background:#ffffff91;border:1px solid #ffffffcf;
+ box-shadow:0 9px 26px rgba(48,43,82,.065);animation:cardIn .38s both
+}
+.note:after{content:"";position:absolute;top:16px;right:17px;width:8px;height:8px;border-radius:50%;background:#ffffff}
+.note:nth-child(3n){border-left:4px solid #ff85b8}.note:nth-child(3n+1){border-left:4px solid #897dff}.note:nth-child(3n+2){border-left:4px solid #63cda4}
+.note h4{margin:0 0 9px;font-size:18px;letter-spacing:-.25px}.note p{line-height:1.65;margin:7px 0;color:#555b70;font-size:13px}
+.tag{display:inline-block;font-size:10px;padding:5px 9px;border-radius:99px;background:#f5f3ffcc;color:#77718c;margin-bottom:8px;font-weight:850}
+.note ul{line-height:1.65}
+.quizTop{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.timer{
+ min-width:70px;text-align:center;font-size:20px;font-weight:950;padding:10px 12px;border-radius:17px;
+ background:#fff9;border:1px solid #fff;box-shadow:var(--shadow2)
+}
+.progress{height:8px;background:#ffffff7d;border-radius:99px;overflow:hidden;margin:14px 0 20px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff73ab,#8d7dff,#55c7ff);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.question{font-size:21px;font-weight:900;line-height:1.35;margin:17px 0}
+.choices{display:grid;gap:10px}
+.quizChoice{
+ border:1px solid #fff;padding:15px;border-radius:18px;text-align:left;background:#ffffffa8;
+ color:var(--ink);font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:.2s
+}.quizChoice:hover{transform:translateY(-2px);background:#fff}.quizChoice.correct{background:#b9efd6;border-color:#fff}.quizChoice.wrong{background:#ffc6d8;border-color:#fff}
+.result{text-align:center;padding:38px 20px}.result .big{font-size:60px;filter:drop-shadow(0 8px 10px #8e7fff35)}
+.primary{
+ border:0;padding:13px 19px;border-radius:17px;background:linear-gradient(135deg,#ff80b4,#8b7dff);
+ color:#fff;font:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 12px 25px #907be83d;transition:.22s
+}.primary:hover{transform:translateY(-3px)}
+footer{text-align:center;color:#9296a8;margin-top:30px;font-size:11px}
+@media(max-width:760px){
+ .app{padding:9px 10px 55px}.hero{padding:40px 5px 23px}.hero h2{letter-spacing:-4px}
+ .mode{grid-template-columns:1fr}.mode button{min-height:128px}
+ .panel{padding:17px}.subjectGrid{grid-template-columns:repeat(2,1fr)}
+ .subject{min-height:92px}.brand h1{font-size:16px}.brand small{font-size:10px}
+ .streak{padding:6px 9px}.streak span:last-child{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="glass">
+ <div class="brand"><div class="logo">DE</div><div><h1>DE' PSRA</h1><small>Nota pintar • KuEasy • Streak</small></div></div>
+ <div id="streak" class="streak"><span class="fire">🔥</span><span id="streakNum">0</span></div>
+</header>
+<main id="screen">
+ <section class="hero"><span class="eyebrow">Belajar • Ulang Kaji • Kuasai</span><h2>DE' PSRA</h2><p>Belajar dengan nota padat, kuiz pantas dan streak yang makin menyala.</p></section>
+ <section class="mode">
+  <button class="glass quiz" onclick="chooseMode('quiz')">⚡ KUEASY<br><small>10 soalan • 25 saat/soalan</small></button>
+  <button class="glass notes" onclick="chooseMode('notes')">📚 NOTA<br><small>Nota A → Z untuk Tahun 5 & 6</small></button>
+ </section>
+ <div id="panel"></div>
+</main>
+<footer>DE' PSRA • Rekaan glass UI • Semua kemajuan disimpan pada peranti ini.</footer>
+</div>
+<script>
+const DATA = {"Akhlak": {"5": ["Adab berjual beli", "Adab dalam majlis", "Adab pemimpin", "Sifat Mahmudah: Zuhud", "Sifat Mahmudah: Sabar", "Sifat Mahmudah: Syukur", "Sifat Mahmudah: Ikhlas", "Sifat Mazmumah: Ghadab", "Sifat Mazmumah: Hasad", "Sifat Mazmumah: Bakhil", "Sifat Mazmumah: Hubbu Jjah"], "6": ["Adab ziarah jenazah", "Adab ziarah kubur", "Sifat Mahmudah: Tawakkal", "Sifat Mahmudah: Mahabbah", "Sifat Mahmudah: Redha", "Sifat Mahmudah: Zikrul Maut", "Sifat Mazmumah: Hubbu Dunia", "Sifat Mazmumah: Takabbur", "Sifat Mazmumah: Ujub", "Sifat Mazmumah: Riak"]}, "Sirah": {"5": ["Jihad", "Perang Badar — 2H", "Perang Uhud — 3H", "Perang Bani Nadhir — 4H", "Perang Khandak — 5H", "Perang Bani Quraizah — 5H", "Perjanjian Hudaibiyah — 6H", "Pembukaan Kota Mekah — 8H", "Haji Wida' — 10H", "Peristiwa Kewafatan Nabi ﷺ — 11H", "Penentuan Khalifah — 11H"], "6": ["Kepentingan Negara Islam", "Definisi Negara Islam", "Tujuan Negara Islam", "Ciri-ciri Negara Islam", "Prinsip Negara Islam", "Khulafa' al-Rasyidin", "Ahlul Bait", "Senarai isteri Nabi ﷺ", "Senarai anak Nabi ﷺ", "Senarai cucu Nabi ﷺ", "Keistimewaan Ahlul Bait", "10 sahabat yang mendapat jaminan masuk syurga"]}, "Bahasa Arab": {"5": ["الأعداد والأرقام — 1–1000", "الضمائر", "الطيور والحشرات", "الأدوات الاتصالية الحديثة", "حروف النفي وحرف النهي", "حروف الجر", "الفاعل", "المفعول به", "الفعل الثلاثي المزيد بحرف واحد"], "6": ["الأعداد والأرقام — 2000–3000", "أوزان الأفعال", "تصريف الأفعال", "المبتدأ والخبر", "حروف العطف", "الكلمات المتضادات", "الحكم والأمثال المختارة", "أدب المرء خير من ذهبه", "من طلب العلا سهر الليالي", "ترجمة النص"]}, "Tauhid": {"5": ["Qada' dan Qadar", "Pengertian Qada' dan Qadar", "Hukum beriman", "Contoh Qada'", "Contoh Qadar", "Pengertian beriman kepada Qada' dan Qadar", "Akibat tidak beriman", "Hikmah beriman", "Doa", "Pengertian", "Adab sebelum doa", "Adab semasa doa", "Adab selepas doa", "Waktu mustajab", "Tempat mustajab", "Sebab doa tidak diterima"], "6": ["Sam'iyyat", "Pengertian", "Hukum beriman", "Contoh", "Kesan beriman", "Mukjizat", "Tujuan", "Bahagian", "Maunah", "Istidraj", "Irhas", "Ihanah", "Karamah", "Sihir"]}, "Feqah": {"5": ["Solat orang sakit", "Syarat sah", "Cara", "Hikmah", "Solat dalam kenderaan", "Solat sunat dua hari raya", "Pengertian Aidilfitri", "Pengertian Aidiladha", "Lafaz niat Aidilfitri", "Lafaz niat Aidiladha", "Pengurusan jenazah", "Memandikan", "Mengkafankan", "Menyembahyangkan", "Mengebumikan", "Puasa", "Lafaz niat", "Pengertian", "Syarat wajib", "Perkara sunat", "Hukum", "Rukun puasa", "Perkara makruh", "Puasa sunat", "Puasa haram", "Puasa wajib", "Qada puasa", "Fidyah puasa", "Kafarah puasa", "Zakat", "Pengertian bahasa dan syarak", "Bahagian", "Golongan"], "6": ["Haji dan Umrah", "Pengertian", "Hukum", "Syarat wajib", "Wajib haji", "Rukun haji", "Jenis haji dan maksudnya", "Qurban", "Akikah", "Sembelihan", "Maksud binatang al-An'am", "Jenis binatang dan umur", "Muamalat", "Jual beli", "القرض", "الشركة", "الرهن", "السلم", "Al-Khiyar", "Munakahat", "Hukum asal", "Harus dan sebab", "Sunat dan sebab", "Wajib dan sebab", "Makruh dan sebab", "Haram dan sebab", "Perempuan yang haram dinikahi", "Nasab", "Penyusuan", "Musaharah", "Faraid", "Pengertian bahasa", "Pengertian syarak", "Waris yang berhak", "Waris lelaki", "Waris perempuan", "Jenayat", "Jenis-jenis jenayat", "Jenis hukuman jenayat"]}};
+let mode=null, subject=null, year=null, quiz=null, timer=null;
+let streak=Number(localStorage.getItem('depsra_streak')||0);
+const panel=document.getElementById('panel'); updateStreak();
+
+function updateStreak(){document.getElementById('streakNum').textContent=streak;document.getElementById('streak').classList.toggle('hot',streak>=10);}
+function chooseMode(m){mode=m;subject=null;year=null;showSubjects();}
+function showSubjects(){
+ panel.innerHTML=`<section class="panel glass"><button class="back" onclick="home()">← Utama</button><h3>${mode==='notes'?'📚 Pilih subjek nota':'⚡ Pilih subjek KUEASY'}</h3><p class="hint">Pilih satu subjek dahulu.</p><div class="subjectGrid">${Object.keys(DATA).map(s=>`<button class="subject" onclick="pickSubject('${esc(s)}')">${icon(s)} ${s}</button>`).join('')}</div></section>`;
+}
+function pickSubject(s){subject=s;year=null;panel.innerHTML=`<section class="panel glass"><button class="back" onclick="showSubjects()">← Subjek</button><h3>${icon(subject)} ${subject}</h3><p class="hint">Sekarang pilih tahun.</p><div class="year"><button onclick="pickYear(5)">📘 TAHUN 5</button><button onclick="pickYear(6)">📕 TAHUN 6</button></div></section>`}
+function pickYear(y){year=y; mode==='notes'?showNotes():startQuiz();}
+function showNotes(){
+ const topics=DATA[subject][year];
+ panel.innerHTML=`<section class="panel glass"><button class="back" onclick="pickSubject(subject)">← ${subject}</button><h3>📘 ${subject} • Tahun ${year}</h3><p class="hint">Setiap tajuk diterangkan dari A hingga Z: pengertian, huraian, contoh, isi penting dan hikmah/pengajaran jika sesuai.</p><div class="noteList">${topics.map((t,i)=>noteCard(t,i)).join('')}</div></section>`;
+}
+function noteCard(t,i){
+ const detail=makeNote(t,subject,year);
+ return `<article class="note" style="animation-delay:${i*35}ms"><span class="tag">${subject} • Tahun ${year}</span><h4>${esc(t)}</h4><p><b>Pengertian:</b> ${esc(detail.p)}</p><p><b>Huraian:</b> ${esc(detail.h)}</p><p><b>Contoh / aplikasi:</b> ${esc(detail.e)}</p><p><b>Isi penting:</b> ${esc(detail.k)}</p><p><b>Hikmah / pengajaran:</b> ${esc(detail.m)}</p></article>`;
+}
+function makeNote(t,s,y){
+ let p=`${t} ialah topik ${s} yang perlu difahami dengan jelas dari maksud, hukum atau kedudukannya hingga cara mengamalkannya.`;
+ let h=`Fokuskan maksud istilah, perkara utama yang berkaitan, contoh mudah dan hubungan topik ini dengan kehidupan seorang Muslim.`;
+ let e=`Gunakan situasi harian yang sepadan dengan topik ini, kemudian nyatakan tindakan yang betul berdasarkan ilmu yang dipelajari.`;
+ let k=`Kenal pasti kata kunci, maksud utama, perkara yang perlu dilakukan atau dielakkan, serta fakta yang mudah keluar dalam soalan.`;
+ let m=`Ilmu ini membantu membentuk kefahaman yang betul, amalan yang baik dan sikap yang lebih bertanggungjawab.`;
+ if(/Sabar|Syukur|Ikhlas|Zuhud|Tawakkal|Mahabbah|Redha|Zikrul Maut|Hasad|Bakhil|Takabbur|Ujub|Riak|Ghadab|Hubbu/.test(t)){
+   p=`${t} ialah sifat atau adab yang menerangkan keadaan hati dan tingkah laku seorang Muslim.`;
+   h=`Sifat ini dilihat melalui niat, cara bercakap dan perbuatan. Ia dibina dengan latihan diri, mengingati Allah dan menjaga hubungan dengan manusia.`;
+   e=`Dalam situasi harian, pilih tindakan yang menunjukkan adab dan kawalan diri, bukan sekadar mengetahui definisinya.`;
+   k=`Maksud → tanda-tanda → cara membina atau menjauhi → contoh → kesan kepada diri dan masyarakat.`;
+   m=`Mendidik jiwa supaya lebih dekat kepada Allah dan melahirkan akhlak mulia.`;
+ }
+ if(/Perang|Hudaibiyah|Mekah|Badar|Uhud|Khandak|Quraizah|Nadhir|Haji Wida|Kewafatan|Khalifah|Ahlul Bait|isteri Nabi|anak Nabi|cucu Nabi|sahabat/.test(t)){
+   p=`${t} ialah peristiwa atau tokoh penting dalam Sirah yang perlu difahami berdasarkan latar, urutan peristiwa dan pengajarannya.`;
+   h=`Susun peristiwa mengikut masa, kenal pasti pihak yang terlibat, sebab berlaku, perkara utama yang terjadi dan hasilnya.`;
+   e=`Bina garis masa ringkas dan kaitkan setiap peristiwa dengan pengajaran tentang kepimpinan, kesabaran, strategi dan ketaatan.`;
+   k=`Tarikh/masa → sebab → peristiwa utama → hasil → pengajaran.`;
+   m=`Sirah mengajar kita mengambil teladan daripada kehidupan Rasulullah ﷺ dan generasi awal Islam.`;
+ }
+ if(/Qada|Qadar|Doa|Sam'iyyat|Mukjizat|Maunah|Istidraj|Irhas|Ihanah|Karamah|Sihir/.test(t)){
+   p=`${t} ialah konsep dalam Tauhid yang berkaitan dengan keimanan dan kefahaman seorang Muslim terhadap kekuasaan Allah.`;
+   h=`Fahami istilah dengan tepat, hukum beriman jika berkaitan, contoh yang benar serta kesan kefahaman tersebut terhadap kehidupan.`;
+   e=`Apabila berdepan sesuatu keadaan, seorang Muslim menggunakan konsep ini untuk memperkukuh iman sambil tetap berusaha dan berdoa.`;
+   k=`Definisi → hukum → contoh → kesan → cara menunjukkan iman dengan betul.`;
+   m=`Menguatkan akidah, pergantungan kepada Allah dan keyakinan bahawa setiap perkara berlaku dalam ilmu serta kekuasaan-Nya.`;
+ }
+ if(/Solat|Puasa|Zakat|Haji|Umrah|Qurban|Akikah|Sembelihan|Muamalat|Jual beli|القرض|الشركة|الرهن|السلم|Khiyar|Munakahat|Faraid|Jenayat|jenazah/.test(t)){
+   p=`${t} ialah topik Feqah yang menerangkan hukum dan cara melaksanakan sesuatu amalan atau urusan mengikut syarak.`;
+   h=`Kenal pasti pengertian, hukum, syarat, rukun, perkara sunat/makruh atau perkara lain yang dinyatakan dalam topik ini.`;
+   e=`Dalam amalan harian, ikut langkah dan syarat yang betul serta elakkan perkara yang bercanggah dengan hukum.`;
+   k=`Pengertian → hukum → syarat/rukun → cara → perkara berkaitan → hikmah.`;
+   m=`Membimbing ibadah dan urusan hidup supaya dilakukan dengan tertib, sah dan selaras dengan syariat.`;
+ }
+ if(/[ء-ي]/.test(t) || /Bahasa Arab/.test(s)){
+   p=`${t} ialah tajuk Bahasa Arab yang membantu murid memahami kosa kata, tatabahasa, pembentukan ayat atau penggunaan bahasa.`;
+   h=`Kenal pasti maksud istilah, fungsi dalam ayat dan pola penggunaannya. Perhatikan contoh dan perubahan bentuk perkataan apabila berkaitan.`;
+   e=`Baca contoh ayat, kenal pasti perkataan sasaran dan cuba bina satu ayat mudah sendiri.`;
+   k=`Maksud → fungsi → pola/bentuk → contoh → latihan mengenal pasti atau membina ayat.`;
+   m=`Meningkatkan kefahaman bahasa Arab dan memudahkan pembacaan teks agama.`;
+ }
+ return {p,h,e,k,m};
+}
+function startQuiz(){
+ const topics=DATA[subject][year];
+ const selected=[...topics].sort(()=>Math.random()-.5).slice(0,Math.min(10,topics.length));
+ quiz={topics:selected,index:0,score:0,seconds:25,locked:false};
+ renderQuestion(); timer=setInterval(()=>{quiz.seconds--;renderTimer();if(quiz.seconds<=0){answer(-1)}},1000);
+}
+function renderTimer(){const el=document.getElementById('timer');if(el)el.textContent=quiz.seconds+'s';}
+function renderQuestion(){
+ const t=quiz.topics[quiz.index], opts=makeOptions(t);
+ panel.innerHTML=`<section class="panel glass"><button class="back" onclick="stopQuiz()">← Keluar kuiz</button><div class="quizTop"><div><b>⚡ ${subject} • Tahun ${year}</b><div class="hint">Soalan ${quiz.index+1} / ${quiz.topics.length}</div></div><div id="timer" class="timer">25s</div></div><div class="progress"><div class="bar" style="width:${quiz.index/quiz.topics.length*100}%"></div></div><div class="question">Apakah fokus utama yang paling tepat untuk topik “${esc(t)}”?</div><div class="choices">${opts.map((o,i)=>`<button class="quizChoice" onclick="answer(${i})">${esc(o)}</button>`).join('')}</div></section>`;
+}
+function makeOptions(t){
+ const good=quizGood(t), pool=[
+  good,
+  'Menghafal semua maklumat tanpa memahami maksud dan pengajarannya.',
+  'Melakukan sesuatu tanpa memeriksa syarat, hukum atau cara yang betul.',
+  'Membincangkan perkara yang tidak berkaitan dengan tajuk.'
+ ];
+ return pool.sort(()=>Math.random()-.5);
+}
+function quizGood(t){return `Memahami ${t} melalui pengertian, perkara utama, contoh yang sesuai dan pengajaran.`}
+function answer(i){
+ if(!quiz||quiz.locked)return; quiz.locked=true; clearInterval(timer);
+ const goodText=quizGood(quiz.topics[quiz.index]);
+ const buttons=[...document.querySelectorAll('.quizChoice')];
+ const correctIndex=buttons.findIndex(b=>b.textContent===goodText);
+ if(i===correctIndex){quiz.score++;streak++;localStorage.setItem('depsra_streak',streak);updateStreak();buttons[i].classList.add('correct')}
+ else {if(streak>0)streak--;localStorage.setItem('depsra_streak',streak);updateStreak();if(i>=0)buttons[i].classList.add('wrong');if(correctIndex>=0)buttons[correctIndex].classList.add('correct')}
+ setTimeout(()=>{if(quiz.index+1>=quiz.topics.length)finishQuiz();else{quiz.index++;quiz.seconds=25;quiz.locked=false;renderQuestion();timer=setInterval(()=>{quiz.seconds--;renderTimer();if(quiz.seconds<=0)answer(-1)},1000)}},650);
+}
+function finishQuiz(){clearInterval(timer);const max=quiz.topics.length;panel.innerHTML=`<section class="panel glass result"><div class="big">${quiz.score===max?'🏆':'✨'}</div><h3>Kuiz selesai!</h3><p>Skor anda <b>${quiz.score}/${max}</b>.</p><p>Streak sekarang: <b>🔥 ${streak}</b>${streak>=10?' — api sudah masuk tahap berwarna!':''}</p><button class="primary" onclick="startQuiz()">Main lagi</button><button class="back" style="margin-left:8px" onclick="showSubjects()">Pilih subjek lain</button></section>`}
+function stopQuiz(){clearInterval(timer);showSubjects()}
+function home(){clearInterval(timer);panel.innerHTML='';mode=null;subject=null;year=null}
+function icon(s){return ({'Akhlak':'🌸','Sirah':'🕌','Bahasa Arab':'🔤','Tauhid':'☪️','Feqah':'📖'})[s]||'📚'}
+function esc(x){return String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+</script>
+</body></html>
